@@ -101,6 +101,25 @@
 
       /* ---- breathing ---- */
       .breath-stage{ text-align:center; padding:8px 0 4px; }
+      /* 球の上に出す、目立つ案内（ボタンを見逃して待ってしまうのを防ぐ） */
+      .breath-guide{
+        max-width:340px; margin:6px auto 20px;
+        background:var(--sand-soft); border:1.5px solid var(--sand);
+        border-radius:16px; padding:16px 20px 12px;
+        color:var(--cream); font-size:1rem; font-weight:700; line-height:1.8;
+        box-shadow:0 0 0 6px rgba(227,185,111,.06), 0 10px 24px rgba(0,0,0,.28);
+      }
+      .breath-guide .arrow{
+        display:block; margin:6px auto 0; color:var(--sand);
+        animation:guideArrow 1.6s ease-in-out infinite;
+      }
+      @keyframes guideArrow{ 0%,100%{ transform:translateY(0); opacity:.65; } 50%{ transform:translateY(5px); opacity:1; } }
+      /* 開始ボタンへの、そっと光る誘導 */
+      #btn-breath-start{ animation:btnGlow 2.2s ease-in-out infinite; }
+      @keyframes btnGlow{
+        0%,100%{ box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 0 0 rgba(227,185,111,.45); }
+        50%{ box-shadow:0 10px 26px rgba(0,0,0,.35), 0 0 0 12px rgba(227,185,111,0); }
+      }
       .breath-circle-wrap{ position:relative; width:230px; height:230px; margin:18px auto 8px; }
       .breath-halo{
         position:absolute; inset:0; border-radius:50%;
@@ -251,6 +270,8 @@
         .breath-circle.inhale{ transform:scale(.92); }
         .breath-circle.exhale{ transform:scale(.85); }
         .wave i{ animation:none; }
+        .breath-guide .arrow{ animation:none; }
+        #btn-breath-start{ animation:none; }
       }
     </style>
   </head>
@@ -283,6 +304,10 @@
         <h2>深呼吸で、ほっとひと息</h2>
         <p>丸の動きに合わせて、ゆっくり呼吸してみてください。<br />4秒かけて吸って、6秒かけて吐きます。それを5回ほど。</p>
         <div class="breath-stage">
+          <div class="breath-guide" id="breath-guide">
+            深呼吸の準備ができたら、<br />下にあるボタンをタップしてね。
+            <svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l8 8 8-8"/></svg>
+          </div>
           <div class="breath-word" id="breath-word">準備はいいですか</div>
           <div class="breath-circle-wrap">
             <div class="breath-halo"></div>
@@ -588,6 +613,7 @@
       }
 
       btnBreathStart.addEventListener('click', function () {
+        document.getElementById('breath-guide').classList.add('hidden');
         btnBreathStart.classList.add('hidden');
         btnBreathSkip.classList.remove('hidden');
         dots.forEach(function (d) { d.classList.remove('done'); });
